@@ -1,0 +1,69 @@
+.login-container{
+    display:flex;/*Arrange items*/
+    justify-content:center;/*horizatal*/
+    align-items:center;/*middle*/
+    height:100vh;/*Entire screen*/
+    background-color:#121212;
+    padding:20px;
+}/*login card*/
+.login-box{
+    background:white;
+    padding:40px;/*inside spacing*/
+    width:380px;/*card size*/
+    border-radius:16px;/*Rounded corner*/
+    box-shadow:0 15px 40px rgba(0,0,0,.3);/*sahadow look floati*/
+}
+/*headig*/
+.login-box h1{
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:10px;/*outside sapce*/
+    color:#0f172a;
+}/*welcome text*/
+.login-box p{
+    color:#6b7280;
+    margin-bottom:25px;
+}/*input fields*/
+.input-field{
+    width:100%;/*Input fills the card*/
+    padding:14px;/*typing comfort*/
+    margin-bottom:18px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    transition:0.3s;
+    box-sizing:border-box;/*When the input is clicked*/
+}
+/*This runs only when the input is active.*/
+.input-field:focus{
+    border-color:#facc15;
+    box-shadow:0 0 8px rgba(250,204,21,.4);
+}
+.login-btn{
+    width:100%;
+    padding:14px;
+    background:#facc15;
+    color:#111827;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;/* Hand Cursor*/
+    transition:0.3s;/*animation*/
+}
+/*Runs only when mouse comes over the button.*/
+.login-btn:hover{
+    background:#eab308;
+    transform:translateY(-2px);/*Moves the button 2 pixels upward.*/
+}
+/*Runs when the button is pressed.*/
+.login-btn:active{
+    transform:scale(0.98);
+}/*paragraph cl*/
+.subtitle{
+    color:#6b7280;
+    font-size:15px;
+    margin-bottom:25px;
+    line-height:1.5;/*spacing between lines of text*/
+}
