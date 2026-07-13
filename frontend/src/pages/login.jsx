@@ -77,6 +77,7 @@ const handleLogin = async (e) => {
         <Button
             text="Login"
             type="submit"
+            className="login-btn"
         />
       </form>
       </div>

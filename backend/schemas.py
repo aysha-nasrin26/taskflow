@@ -2,8 +2,8 @@ from pydantic import BaseModel
 
 class TaskCreate(BaseModel):
     title: str
-    priority: str
-    status: str
+    priority: str = "medium"
+    status: str = "pending"
     deadline: str | None = None
     
 class TaskResponse(BaseModel):

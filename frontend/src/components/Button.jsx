@@ -1,7 +1,16 @@
-function Button({ text, type = "button" }) {
+function Button({
+  text,
+  onClick,
+  type = "button",
+  className = ""
+}) {
   return (
-    <button className="login-btn">
-        {text}
+    <button
+      type={type}
+      onClick={onClick}
+      className={className}
+    >
+      {text}
     </button>
   );
 }

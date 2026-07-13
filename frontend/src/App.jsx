@@ -6,6 +6,11 @@ import Dashboard from "./pages/dashboard";
 import NotFound from "./pages/notFound";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+import "bootstrap/dist/css/bootstrap.min.css";
+
 function App() {
   return (
     <BrowserRouter>
@@ -29,6 +34,10 @@ function App() {
         <Route path="*" element={<NotFound />} />
 
       </Routes>
+      <ToastContainer
+      position="top-right"
+      autoClose={2500}
+/>
     </BrowserRouter>
   );
 }

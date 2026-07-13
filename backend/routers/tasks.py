@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_db
@@ -7,10 +7,7 @@ from routers.auth import get_current_user
 from schemas import TaskCreate, TaskResponse, TaskUpdate
 
 
-task_router = APIRouter(
-    prefix="/tasks",
-    tags=["Tasks"]
-)
+task_router = APIRouter(tags=["Tasks"])
 
 #task Added
 @task_router.post("/tasks")
@@ -152,7 +149,7 @@ def get_task(id: int, db: Session = Depends(get_db)):
     return task
 
 #task update
-@task_router.put("/tasks/{id}")
+@task_router.put("/tasks/{task_id}")
 def update_task(
     task_id: int, 
     task: TaskCreate, 
@@ -196,7 +193,7 @@ def update_task(
 }
     
 #task delete    
-@task_router.delete("/tasks/{id}")
+@task_router.delete("/tasks/{task_id}")
 def delete_task(
     task_id: int, 
     current_user: User = Depends(get_current_user),
@@ -225,5 +222,6 @@ def delete_task(
     db.commit()
 
     return {
+        "status": status.HTTP_200_OK,
         "message": "Task deleted successfully"
     }

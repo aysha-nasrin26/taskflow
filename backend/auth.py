@@ -46,8 +46,7 @@ def create_access_token(data: dict):
     return encoded_jwt
 
     #JWT Decode
-    payload = jwt.decode(
-    token,
-    SECRET_KEY,
-    algorithms=[ALGORITHM]
-    )
+    #payload = jwt.decode(
+    #token,
+    #SECRET_KEY,
+    #algorithms=[ALGORITHM]
