@@ -5,7 +5,7 @@ import os
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = ("mysql+pymysql://root:aysha_262006@localhost/fastapi")
 
 engine = create_engine(DATABASE_URL)
 
