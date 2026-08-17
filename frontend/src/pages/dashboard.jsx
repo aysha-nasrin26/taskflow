@@ -6,7 +6,9 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import "../styles/dashboard.css";
-
+import "../styles/navbar.css";
+import "../styles/login.css";
+import "../styles/global.css";
 //dashboard component start
 function Dashboard() {
   //Data store
@@ -99,6 +101,7 @@ const handleAddTask = async () => {//send a new task to backend
       );
 
       setEditingId(null);
+      toast.success("Task Updated Successfully");
     }
         else{
 
@@ -159,6 +162,35 @@ const handleComplete = async (task) => {//taskid receive which task completed
 
     } catch (error) {
         console.log(error.response?.data || error.message);
+    }
+};
+const handleMoveTask = async (task, newStatus) => {
+    try {
+        const token = localStorage.getItem("token");
+        await api.put(
+            `/tasks/${task.id}`,
+            {
+                id:1,
+                title: task.title,
+                priority: task.priority,
+                status: newStatus,
+                deadline: task.deadline
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        toast.success("Task moved successfully");
+
+        fetchTasks();
+        fetchStats();
+
+    } catch (error) {
+        console.log(error.response?.data || error.message);
+        toast.error("Unable to move task");
     }
 };
   //this function to get the all task from backend
@@ -238,7 +270,17 @@ const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");
 };
+const todoTasks = tasks.filter(
+    (task) => task.status === "Pending"
+);
 
+const progressTasks = tasks.filter(
+    (task) => task.status === "In Progress"
+);
+
+const doneTasks = tasks.filter(
+    (task) => task.status === "Completed"
+);
   return (
     <div className="container mt-4">
     <Input
@@ -247,6 +289,18 @@ const handleLogout = () => {
     value={newTask}//input task value = state
     onChange={(e) => setNewTask(e.target.value)}//if user type then save to state
 />
+    {editingId && (
+    <Button
+    text="Cancel"
+    onClick={()=>{
+    setEditingId(null);
+    setNewTask("");
+    setPriority("Medium");
+    setStatus("Pending");
+    setDeadline("");
+    }}
+    />
+    )}
     <Input
     type="text"
     placeholder="Search Task..."
@@ -283,11 +337,15 @@ const handleLogout = () => {
         value={deadline}
         onChange={(e) => setDeadline(e.target.value)}
     />
-    <Button
+        <Button
         text={editingId ? "Update Task" : "Add Task"}
+        className={
+        editingId
+        ? "btn btn-warning"
+        : "btn btn-primary"
+        }
         onClick={handleAddTask}
-        className="task-btn"
-    />
+        />
       <h1>Dashboard</h1>
 
         <Button
@@ -328,85 +386,152 @@ const handleLogout = () => {
         <p>{user.email}</p>
         </>
       )}
-    <h2>Your Tasks</h2>
-<div className="task-grid">
-  {tasks.map((task) => (//goes one by one
-    <div key={task.id}>
-        <div className="task-card">
-
-        <h5 className="fw-bold text-center">{task.title}</h5>
-        <p>
-          {task.status === "Completed"//ternary operator
-            ? "🟢 Completed"
-            : task.status === "Pending"
-            ? "🟡 Pending"
-            : "🔵 In Progress"}
-        </p>
-        <p>
-        <strong>Priority :</strong>{" "}
-
-        {task.priority === "High" ? (
-            <span className="badge bg-danger">
-            High
-            </span>
-        ) : task.priority === "Medium" ? (
-            <span className="badge bg-warning text-dark">
-            Medium
-            </span>
-        ) : (
-            <span className="badge bg-success">
-            Low
-            </span>
-        )}
-        </p>
-
-        <p>
-          <strong>Deadline :</strong>{" "}
-          {task.deadline ? (
-            <>
-              {new Date(task.deadline).toLocaleDateString()}
-              {" "}
-              {new Date(task.deadline) < new Date() ? (
-                <span className="text-danger">
-                  ⚠ Overdue
-                </span>
-              ) : (
-                <span className="text-success">
-                  ✅ Active
-                </span>
-              )}
-            </>
-          ) : (
-            <span className="text-secondary">
-              No Deadline
-            </span>
-          )}
-        </p>
-            <div className="d-flex gap-2 mt-3">
-            <Button
-                text="Complete"
-                onClick={() => handleComplete(task)}
-                className="complete-btn"
-                />
-            <Button
-                text="Delete"
-                onClick={() => handleDelete(task.id)}
-                className="delete-btn"
-                />
-            <Button
-                text="Edit"
-                onClick={() => {
-                    setEditingId(task.id);
-                    setNewTask(task.title);
-                    setDeadline(task.deadline);
-                    setPriority(task.priority);
-                    setStatus(task.status);
-                }}
-                />
-            </div>
+<h2>Task Board</h2>
+<div className="row mt-4">
+  {/* TO DO */}
+  <div className="col-md-4">
+    <h4 className="text-center">📝 To Do</h4>
+    {tasks
+      .filter((task) => task.status === "Pending")
+      .map((task) => (
+        <div className="task-card mb-3" key={task.id}>
+          <h5>{task.title}</h5>
+          <p>
+            <strong>Priority:</strong> {task.priority}
+          </p>
+          <p>
+            <strong>Deadline:</strong>{" "}
+            {task.deadline
+              ? new Date(task.deadline).toLocaleDateString()
+              : "No Deadline"}
+          </p>
+          <select
+            className="form-select mb-2"
+            value={task.status}
+            onChange={(e) =>
+              handleMoveTask(task, e.target.value)
+            }>
+            <option value="Pending">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Done</option>
+          </select>
+          <Button
+            text="Edit"
+            onClick={() => {
+              setEditingId(task.id);
+              setNewTask(task.title);
+              setDeadline(task.deadline);
+              setPriority(task.priority);
+              setStatus(task.status);
+              window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+            }}
+          />
+          <Button
+            text="Delete"
+            onClick={() => handleDelete(task.id)}
+          />
         </div>
-    </div>
-  ))}
+      ))}
+  </div>
+  {/* IN PROGRESS */}
+  <div className="col-md-4">
+    <h4 className="text-center">🚀 In Progress</h4>
+    {tasks
+      .filter((task) => task.status === "In Progress")
+      .map((task) => (
+        <div className="task-card mb-3" key={task.id}>
+          <h5>{task.title}</h5>
+          <p>
+            <strong>Priority:</strong> {task.priority}
+          </p>
+          <p>
+            <strong>Deadline:</strong>{" "}
+            {task.deadline
+              ? new Date(task.deadline).toLocaleDateString()
+              : "No Deadline"}
+          </p>
+          <select
+            className="form-select mb-2"
+            value={task.status}
+            onChange={(e)=>
+            handleMoveTask(task,e.target.value)
+            }>
+            <option value="Pending">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Done</option>
+          </select>
+          <Button
+            text="Edit"
+            onClick={() => {
+              setEditingId(task.id);
+              setNewTask(task.title);
+              setDeadline(task.deadline);
+              setPriority(task.priority);
+              setStatus(task.status);
+              window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+            }}
+          />
+          <Button
+            text="Delete"
+            onClick={() => handleDelete(task.id)}
+          />
+        </div>
+      ))}
+  </div>
+  {/* DONE */}
+  <div className="col-md-4">
+    <h4 className="text-center">✅ Done</h4>
+    {tasks
+      .filter((task) => task.status === "Completed")
+      .map((task) => (
+        <div className="task-card mb-3" key={task.id}>
+          <h5>{task.title}</h5>
+          <p>
+            <strong>Priority:</strong> {task.priority}
+          </p>
+          <p>
+            <strong>Deadline:</strong>{" "}
+            {task.deadline
+              ? new Date(task.deadline).toLocaleDateString()
+              : "No Deadline"}
+          </p>
+          <select
+            className="form-select mb-2"
+            value={task.status}
+            onChange={(e) =>
+              handleMoveTask(task, e.target.value)
+            }>
+            <option value="Pending">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Done</option>
+          </select>
+          <Button
+            text="Edit"
+            onClick={() => {
+              setEditingId(task.id);
+              setNewTask(task.title);
+              setDeadline(task.deadline);
+              setPriority(task.priority);
+              setStatus(task.status);
+              window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+            }}
+          />
+          <Button
+            text="Delete"
+            onClick={() => handleDelete(task.id)}
+          />
+        </div>
+      ))}
+  </div>
 </div>
 {/* Pagination */}
         <div className="d-flex justify-content-center align-items-center gap-3 mt-4">
