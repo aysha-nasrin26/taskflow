@@ -1,52 +1,86 @@
-# ✅ TaskFlow
+# 🚀 TaskFlow
 
-A modern Full Stack Task Management application built using **FastAPI**, **React**, and **MySQL**.
+A modern **Full Stack Task Management Application** built using **FastAPI**, **React**, **MySQL**, and **SQLAlchemy**.
 
-TaskFlow helps users securely manage daily tasks with authentication, priorities, deadlines, filtering, searching, sorting, pagination, and real-time dashboard statistics.
+TaskFlow helps users securely organize and manage daily tasks with JWT Authentication, CRUD operations, dashboard statistics, search, filtering, sorting, pagination, and automated API testing.
 
 ---
 
-## 🚀 Features
+# 📌 Features
 
-### 🔐 Authentication
+## 🔐 Authentication
+
 - User Registration
 - Secure Login
 - JWT Authentication
 - Protected Routes
+- Password Hashing using Passlib (bcrypt)
 
-### 📋 Task Management
-- Add Task
+---
+
+## 📋 Task Management
+
+- Create Task
+- View Tasks
 - Edit Task
 - Delete Task
-- Mark as Completed
-- Task Priority (High / Medium / Low)
-- Task Status
-- Deadline Support
+- Update Task Status
+- Set Task Priority (High / Medium / Low)
+- Set Task Deadline
 
-### 📊 Dashboard
+---
+
+## 📊 Dashboard
+
+- Welcome User
 - Total Tasks
 - Pending Tasks
-- Completed Tasks
 - In Progress Tasks
+- Completed Tasks
+- Real-time Task Statistics
 
-### 🔍 Productivity Features
+---
+
+## 🔍 Productivity Features
+
 - Search Tasks
-- Filter by Status
+- Filter Tasks by Status
 - Sort Tasks
 - Pagination
 - Toast Notifications
 
-### 🎨 UI
+---
+
+## 🎨 User Interface
+
+- Modern Dark Theme
 - Responsive Design
-- Bootstrap
-- React Components
-- Modern Dashboard Cards
+- Bootstrap UI
+- Reusable React Components
+- Clean Dashboard Layout
+
+---
+
+# 🧪 API Testing
+
+API testing is implemented using **Pytest**.
+
+### Tested Endpoints
+
+- Login API
+- Create Task API
+- Get Tasks API
+- Update Task API
+- Delete Task API
+- Protected Routes
+- Unauthorized Access
 
 ---
 
 # 🛠 Tech Stack
 
 ## Frontend
+
 - React
 - React Router DOM
 - Axios
@@ -54,95 +88,220 @@ TaskFlow helps users securely manage daily tasks with authentication, priorities
 - React Toastify
 
 ## Backend
+
 - FastAPI
 - SQLAlchemy
+- Pydantic
 - JWT Authentication
 - Passlib (bcrypt)
-- Pydantic
+- Alembic
 
 ## Database
+
 - MySQL
+
+## Testing
+
+- Pytest
+- FastAPI TestClient
 
 ---
 
 # 📂 Project Structure
 
-```
+```text
 TaskFlow
 │
 ├── backend
+│   ├── alembic
+│   ├── routers
+│   ├── tests
 │   ├── auth.py
 │   ├── database.py
 │   ├── models.py
 │   ├── schemas.py
+│   ├── security.py
 │   ├── main.py
-│   └── routers
-│       └── tasks.py
+│   ├── requirements.txt
+│   └── .env
 │
 ├── frontend
 │   ├── src
+│   │   ├── api
 │   │   ├── components
 │   │   ├── pages
 │   │   ├── styles
-│   │   └── api
-│   └── package.json
+│   │   └── screenshots
+│   ├── package.json
+│   └── vite.config.js
 │
 └── README.md
 ```
 
 ---
 
-# ✨ Main Functionalities
+# ⚙️ Installation
+
+## 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/aysha-nasrin26/TaskFlow.git
+
+cd TaskFlow
+```
+
+---
+
+## 2️⃣ Backend Setup
+
+```bash
+cd backend
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+Create a `.env` file inside the **backend** folder.
+
+```env
+DATABASE_URL=mysql+pymysql://username:password@localhost/fastapi
+
+SECRET_KEY=your_secret_key
+
+ALGORITHM=HS256
+
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+```
+
+Run the backend:
+
+```bash
+uvicorn main:app --reload
+```
+
+---
+
+## 3️⃣ Frontend Setup
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+---
+
+# 📖 API Documentation
+
+FastAPI automatically generates API documentation.
+
+Swagger UI
+
+```
+http://127.0.0.1:8000/docs
+```
+
+ReDoc
+
+```
+http://127.0.0.1:8000/redoc
+```
+
+---
+
+# 📸 Screenshots
+
+- Login Page
+- Dashboard
+- Task Management
+- Swagger UI
+
+---
+
+# 🎯 Main Functionalities
 
 - JWT Authentication
+- Protected APIs
 - CRUD Operations
 - Dashboard Statistics
 - Search
 - Filter
 - Sort
 - Pagination
-- Deadline Tracking
+- Deadline Management
 - Priority Management
-- Toast Notifications
+- Responsive UI
+- Dark Theme
+- API Testing with Pytest
 
 ---
 
 # 📚 What I Learned
 
-Through this project I gained hands-on experience with:
+Through this project, I gained hands-on experience with:
 
-- REST API Development
-- FastAPI Routing
+- FastAPI REST API Development
 - SQLAlchemy ORM
+- Alembic Database Migration
 - JWT Authentication
-- Protected APIs
+- Password Hashing
+- Protected Routes
 - React Hooks
-- State Management
-- API Integration using Axios
+- React State Management
+- Axios API Integration
 - CRUD Operations
+- Search, Filter & Sorting
 - Pagination
-- Search & Filter Logic
-- Component-based UI Design
+- Dashboard Analytics
+- Component-Based UI Design
+- API Testing using Pytest
+- Git & GitHub Workflow
+- Merge Conflict Resolution
+- Interactive Rebase
 
 ---
 
-# 🎯 Future Improvements
+# 🚀 Future Improvements
 
-- Dark Mode
+- Drag & Drop Task Management
+- Calendar View
 - Email Notifications
 - Task Categories
 - File Attachments
-- Drag & Drop Tasks
-- Calendar View
-- Profile Management
+- User Profile
+- Password Reset
+- Email Verification
+- Team Collaboration
 
 ---
 
-## 👩‍💻 Developer
+# 👩‍💻 Developer
 
-**Aysha Nasrin**
+## Aysha Nasrin
 
-Aspiring Full Stack Python Developer
+**Aspiring Full Stack Python Developer**
 
-GitHub:
+### Skills
+
+- Python
+- FastAPI
+- React
+- MySQL
+- SQLAlchemy
+- REST APIs
+- JWT Authentication
+
+### GitHub
+
 https://github.com/aysha-nasrin26
+
+---
+
+## ⭐ Support
+
+If you like this project, don't forget to **⭐ Star** the repository.
